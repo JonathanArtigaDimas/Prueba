@@ -341,6 +341,29 @@
 
         // Initialize 7-second timer
         resetInterval();
+
+        // Ocultar/Mostrar Header al hacer scroll (Optimizado para móvil)
+        let lastScrollTop = 0;
+        const header = document.querySelector('.header-nav');
+
+        window.addEventListener('scroll', () => {
+            // Solo aplicamos la lógica si la pantalla es de móvil/tablet
+            if (window.innerWidth > 768) {
+                header.classList.remove('hidden');
+                return;
+            }
+
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            // Si scrolleamos hacia abajo y pasamos de 100px, ocultamos
+            if (scrollTop > lastScrollTop && scrollTop > 100) {
+                header.classList.add('hidden');
+            } else {
+                // Si scrolleamos hacia arriba, mostramos
+                header.classList.remove('hidden');
+            }
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+        });
     </script>
 </body>
 
